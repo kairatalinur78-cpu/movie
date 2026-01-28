@@ -1,0 +1,97 @@
+<!-- Унаследовать layout -->
+<%- include('layout', {body: ''}) %>
+
+<!-- Содержимое для главной страницы -->
+<div>
+    <!-- Форма фильтрации -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h4 class="card-title">Filter Movies</h4>
+            <form method="GET" action="/" class="row g-3">
+                <div class="col-md-4">
+                    <label for="genre" class="form-label">Genre</label>
+                    <select class="form-select" id="genre" name="genre">
+                        <option value="">All Genres</option>
+                        <option value="Action" <%= genre === 'Action' ? 'selected' : '' %>>Action</option>
+                        <option value="Comedy" <%= genre === 'Comedy' ? 'selected' : '' %>>Comedy</option>
+                        <option value="Drama" <%= genre === 'Drama' ? 'selected' : '' %>>Drama</option>
+                        <option value="Horror" <%= genre === 'Horror' ? 'selected' : '' %>>Horror</option>
+                        <option value="Sci-Fi" <%= genre === 'Sci-Fi' ? 'selected' : '' %>>Sci-Fi</option>
+                        <option value="Thriller" <%= genre === 'Thriller' ? 'selected' : '' %>>Thriller</option>
+                        <option value="Romance" <%= genre === 'Romance' ? 'selected' : '' %>>Romance</option>
+                        <option value="Documentary" <%= genre === 'Documentary' ? 'selected' : '' %>>Documentary</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="rating" class="form-label">Minimum Rating</label>
+                    <input type="number" class="form-control" id="rating" name="rating" 
+                           min="0" max="10" step="0.1" placeholder="0-10" 
+                           value="<%= rating || '' %>">
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary me-2">Filter</button>
+                    <a href="/" class="btn btn-outline-secondary">Clear</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Список фильмов -->
+    <h2 class="mb-4">
+        <% if (movies.length > 0) { %>
+            Movies (<%= movies.length %>)
+        <% } else { %>
+            No Movies Found
+        <% } %>
+    </h2>
+
+    <div class="row">
+        <% if (movies.length > 0) { %>
+            <% movies.forEach(function(movie) { %>
+                <div class="col-md-4">
+                    <div class="card movie-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><%= movie.title %></h5>
+                            <h6 class="card-subtitle mb-2 text-muted">
+                                <%= movie.release_year %>
+                                <span class="badge bg-secondary genre-badge"><%= movie.genre %></span>
+                            </h6>
+                            
+                            <!-- Рейтинг -->
+                            <div class="mb-3">
+                                <span class="badge <%= movie.rating >= 8 ? 'bg-success' : movie.rating >= 5 ? 'bg-warning' : 'bg-danger' %> rating-badge">
+                                    <%= movie.rating.toFixed(1) %>/10
+                                </span>
+                            </div>
+                            
+                            <p class="card-text">
+                                <%= movie.description.length > 150 ? movie.description.substring(0, 150) + '...' : movie.description %>
+                            </p>
+                            
+                            <!-- Дополнительная информация -->
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    ID: <%= movie.id %>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h4 class="alert-heading">No movies found!</h4>
+                    <p>Try changing your filter criteria or <a href="/new">add a new movie</a>.</p>
+                </div>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Кнопка добавления -->
+    <div class="mt-4 text-center">
+        <a href="/new" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle"></i> Add New Movie
+        </a>
+    </div>
+</div>
